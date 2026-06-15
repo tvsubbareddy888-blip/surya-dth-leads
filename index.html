@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Surya DTH CRM</title>
+<style>
+:root{--bg:#0a0f1e;--card:#111827;--card2:#1a2235;--border:#1e3a5f;--accent:#f97316;--a2:#3b82f6;--red:#ef4444;--grn:#22c55e;--yel:#f59e0b;--pur:#a855f7;--txt:#e2e8f0;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding:12px;padding-bottom:100px}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:12px 16px;background:var(--card);border-radius:16px;border:1px solid var(--border)}
+.htitle{font-size:19px;font-weight:700;color:var(--accent)}
+.hsub{font-size:11px;color:var(--mut);margin-top:2px}
+.rbadge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.radm{background:rgba(249,115,22,0.2);color:var(--accent);border:1px solid var(--accent)}
+.rtch{background:rgba(59,130,246,0.2);color:var(--a2);border:1px solid var(--a2)}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.box{padding:14px 8px;border-radius:14px;text-align:center;font-weight:700;border:2px solid transparent}
+.box h2{font-size:26px;margin-bottom:2px}
+.box span{font-size:10px;letter-spacing:1px}
+.bop{background:rgba(239,68,68,0.15);border-color:var(--red);color:var(--red)}
+.bpe{background:rgba(245,158,11,0.15);border-color:var(--yel);color:var(--yel)}
+.bco{background:rgba(34,197,94,0.15);border-color:var(--grn);color:var(--grn)}
+.card{background:var(--card);padding:14px;border-radius:14px;margin-top:12px;border:1px solid var(--border)}
+.rc{border:2px solid var(--red)!important;background:#180808}
+.rbg{background:var(--red);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block;margin-bottom:8px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px;margin-top:8px}
+input,select,textarea{width:100%;padding:10px 12px;background:#0d1526;border:1px solid var(--border);border-radius:9px;color:var(--txt);font-size:14px;outline:none;font-family:Arial}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--mut)}
+select option{background:#0d1526}
+textarea{resize:vertical;min-height:65px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.full{grid-column:1/-1}
+.btn{padding:10px 14px;border:none;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:opacity 0.15s}
+.btn:active{opacity:0.75}
+.bp{background:var(--accent);color:#fff;width:100%}
+.bg{background:var(--grn);color:#fff}
+.bo{background:var(--yel);color:#000}
+.bb{background:var(--a2);color:#fff}
+.bpu{background:var(--pur);color:#fff}
+.br{background:var(--red);color:#fff}
+.bt{background:#14b8a6;color:#fff}
+.bgy{background:#374151;color:#fff}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.row .btn{flex:1;min-width:75px}
+.stitle{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin:14px 0 7px}
+.sb{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block;margin-bottom:7px}
+.sOP{background:rgba(239,68,68,0.2);color:var(--red);border:1px solid var(--red)}
+.sPE{background:rgba(245,158,11,0.2);color:var(--yel);border:1px solid var(--yel)}
+.sCO{background:rgba(34,197,94,0.2);color:var(--grn);border:1px solid var(--grn)}
+.ln{font-size:16px;font-weight:700;margin-bottom:5px;color:#fff}
+.li{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:8px 0;font-size:12px;color:var(--mut)}
+.li b{color:var(--txt)}
+.ld{font-size:11px;color:var(--mut);margin-top:3px}
+.la{font-size:12px;color:var(--yel);margin-top:2px;font-weight:600}
+.lp{background:#0d1526;border-radius:7px;padding:7px 10px;font-size:13px;color:#cbd5e1;margin:7px 0;border-left:3px solid var(--accent)}
+.sw{position:relative;margin:12px 0}
+.sw input{padding-left:36px}
+.si{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:1000;align-items:center;justify-content:center;padding:14px}
+.ov.show{display:flex}
+.modal{background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto}
+.mtitle{font-size:17px;font-weight:700;margin-bottom:14px;color:var(--accent)}
+.mclose{float:right;background:none;border:none;color:var(--mut);font-size:20px;cursor:pointer;line-height:1}
+.tlist{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.titem{display:flex;align-items:center;justify-content:space-between;background:#0d1526;border-radius:9px;padding:9px 12px;border:1px solid var(--border)}
+.ebar{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.empty{text-align:center;padding:36px 16px;color:var(--mut)}
+.cbox{background:var(--card2);border:2px solid var(--red);border-radius:16px;padding:22px;width:100%;max-width:300px;text-align:center}
+.cbox h3{font-size:17px;margin-bottom:7px;color:var(--red)}
+.cbox p{color:var(--mut);font-size:13px;margin-bottom:16px}
+.cbtns{display:flex;gap:9px}
+.cbtns .btn{flex:1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);background:#1e3a5f;color:#fff;padding:11px 22px;border-radius:28px;font-size:13px;font-weight:600;z-index:9999;border:1px solid var(--a2);transition:transform 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--grn);display:inline-block}
+.lbox{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.lcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;width:100%;max-width:360px}
+.ltitle{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:6px;text-align:center}
+.lsub{color:var(--mut);font-size:13px;margin-bottom:22px;text-align:center}
+.rsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.rbtn{padding:14px;border-radius:12px;border:2px solid var(--border);background:#0d1526;color:var(--txt);cursor:pointer;text-align:center;font-size:13px;font-weight:600;transition:all 0.2s}
+.rbtn.active{border-color:var(--accent);background:rgba(249,115,22,0.1);color:var(--accent)}
+.prob-btn{padding:7px 11px;border-radius:20px;border:1px solid var(--border);background:#0d1526;color:var(--txt);font-size:12px;cursor:pointer;transition:all 0.15s}
+.prob-btn.selected{border-color:var(--accent);background:rgba(249,115,22,0.2);color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="lbox" id="LS">
+  <div class="lcard">
+    <div style="text-align:center;font-size:40px;margin-bottom:10px">&#128225;</div>
+    <div class="ltitle">SURYA DTH CRM</div>
+    <div class="lsub" id="lsub">&#3122;&#3134;&#3095;&#3135;&#3112;&#3149;&#32;&#3060;&#3125;&#3149;&#3125;&#3074;&#3068;&#3135;</div>
+    <div class="rsel">
+      <div class="rbtn active" id="rA">&#128081;<br>Admin<br><small style="color:var(--mut)">&#3119;&#3099;&#3121;&#3134;&#3112;&#3135;</small></div>
+      <div class="rbtn" id="rT">&#128296;<br>Technician<br><small style="color:var(--mut)">&#3103;&#3110;&#3149;&#3111;&#3128;&#3135;&#3119;&#3149;&#3119;&#3112;&#3149;</small></div>
+    </div>
+    <div id="aPW">
+      <label>Admin Password</label>
+      <input type="password" id="aPIN" placeholder="Password enter cheyandi" style="margin-bottom:12px">
+    </div>
+    <div id="tNW" style="display:none">
+      <label>Mee peru select cheyandi</label>
+      <select id="tSEL" style="margin-bottom:12px"></select>
+    </div>
+    <button class="btn bp" id="loginBtn">Login</button>
+    <div id="lerr" style="color:var(--red);font-size:13px;margin-top:8px;text-align:center"></div>
+  </div>
+</div>
+
+<div id="APP" style="display:none">
+  <div class="hdr">
+    <div>
+      <div class="htitle">&#128225; SURYA DTH CRM</div>
+      <div class="hsub">Complaint Management</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="sdot" id="sdot"></span>
+      <span id="rlbl" class="rbadge radm"></span>
+      <button class="btn bgy" id="logoutBtn" style="padding:6px 10px;font-size:11px">Logout</button>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="box bop"><h2 id="cO">0</h2><span>OPEN</span></div>
+    <div class="box bpe"><h2 id="cP">0</h2><span>PENDING</span></div>
+    <div class="box bco"><h2 id="cC">0</h2><span>COMPLETE</span></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:700;margin-bottom:4px;color:var(--accent)">&#128222; Quick Complaint Entry</div>
+    <div style="font-size:11px;color:var(--mut);margin-bottom:10px">Call vachinappudu number enter cheyandi — migata auto fill avutundi</div>
+    <div style="position:relative;margin-bottom:8px">
+      <div style="font-size:11px;color:var(--mut);margin-bottom:4px">&#128222; Mobile Number <span style="color:var(--red)">*</span></div>
+      <input id="fM" type="tel" maxlength="15" placeholder="10 digit number enter cheyandi" style="font-size:16px;padding:12px;border:2px solid var(--accent)" oninput="cleanMobile(this)" onpaste="setTimeout(function(){cleanMobile(document.getElementById('fM'))},50)">
+      <div id="autoFillMsg" style="font-size:11px;color:var(--grn);margin-top:3px;display:none">&#10003; Pata customer dorikiaru — details filled!</div>
+    </div>
+    <div class="fg" style="margin-bottom:8px">
+      <div>
+        <div style="font-size:11px;color:var(--mut);margin-bottom:4px">&#128100; Customer Peru</div>
+        <input id="fN" placeholder="Peru">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--mut);margin-bottom:4px">&#127968; Village</div>
+        <input id="fV" placeholder="Gramam">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--mut);margin-bottom:4px">&#128250; VC Number</div>
+        <input id="fC" placeholder="VC number">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--mut);margin-bottom:4px">&#128119; Technician</div>
+        <select id="fT"></select>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--mut);margin-bottom:6px">&#128296; Samasya Select cheyandi (tap cheyandi)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px" id="probBtns">
+      <button type="button" class="prob-btn" data-p="No Signal">&#128225; No Signal</button>
+      <button type="button" class="prob-btn" data-p="Card Error">&#10060; Card Error</button>
+      <button type="button" class="prob-btn" data-p="Recharge">&#128179; Recharge</button>
+      <button type="button" class="prob-btn" data-p="Picture Freeze">&#128253; Picture Freeze</button>
+      <button type="button" class="prob-btn" data-p="Remote Issue">&#127918; Remote Issue</button>
+      <button type="button" class="prob-btn" data-p="Installation">&#128296; Installation</button>
+      <button type="button" class="prob-btn" data-p="Dish Alignment">&#128225; Dish Alignment</button>
+      <button type="button" class="prob-btn" data-p="Other">&#128221; Other</button>
+    </div>
+    <input id="fP" placeholder="Samasya vivaram (optional extra notes)" style="margin-bottom:10px">
+    <div style="font-size:11px;color:var(--mut);margin-bottom:6px">&#128202; Status</div>
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <button type="button" class="stat-btn active-stat" data-s="OPEN" style="flex:1;padding:8px;border-radius:8px;border:2px solid var(--red);background:rgba(239,68,68,0.2);color:var(--red);font-weight:700;font-size:12px;cursor:pointer">&#128308; OPEN</button>
+      <button type="button" class="stat-btn" data-s="PENDING" style="flex:1;padding:8px;border-radius:8px;border:2px solid var(--border);background:transparent;color:var(--mut);font-weight:700;font-size:12px;cursor:pointer">&#9203; PENDING</button>
+      <button type="button" class="stat-btn" data-s="COMPLETE" style="flex:1;padding:8px;border-radius:8px;border:2px solid var(--border);background:transparent;color:var(--mut);font-weight:700;font-size:12px;cursor:pointer">&#9989; COMPLETE</button>
+    </div>
+    <input type="hidden" id="fS" value="OPEN">
+    <button class="btn bp" id="addBtn" style="margin-top:4px;padding:14px;font-size:15px">&#10133; Complaint Add Cheyyi</button>
+  </div>
+
+  <div id="adminSec">
+    <div class="card" style="margin-top:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:14px;font-weight:700;color:var(--a2)">Technicians Manage</div>
+        <button class="btn bb" id="opTech" style="padding:7px 12px;font-size:12px">&#9881; Manage</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:9px;color:var(--grn)">Export</div>
+      <div class="ebar">
+        <button class="btn bg" id="csvBtn" style="flex:1">&#128202; CSV</button>
+        <button class="btn bb" id="xlBtn" style="flex:1">&#128218; Excel</button>
+        <button class="btn bo" id="prBtn" style="flex:1">&#128424; Print</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;border:2px solid #25D366">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div style="font-size:14px;font-weight:700;color:#25D366">&#128242; WhatsApp Group Share</div>
+      <span id="bulkCount" style="background:rgba(37,211,102,0.2);color:#25D366;border:1px solid #25D366;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700"></span>
+    </div>
+    <button class="btn" id="bulkWaBtn" style="background:#25D366;color:#fff;width:100%;padding:12px;font-size:14px">&#128242; anni OPEN Complaints Group ki pampu</button>
+  </div>
+
+  <div class="sw"><span class="si">&#128269;</span><input id="srch" placeholder="Peru / Mobile / Village / VC search..."></div>
+
+  <div class="stitle">Status Filter</div>
+  <div class="row">
+    <button class="btn bgy" id="fsA">Anni</button>
+    <button class="btn br" id="fsO">OPEN</button>
+    <button class="btn bo" id="fsP">PENDING</button>
+    <button class="btn bg" id="fsC">COMPLETE</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<!-- TECH MODAL -->
+<div class="ov" id="techMod">
+  <div class="modal">
+    <button class="mclose" id="clTech">&#10005;</button>
+    <div class="mtitle">Technicians Manage</div>
+    <div id="techUI"></div>
+    <div style="display:flex;gap:7px;margin-top:12px">
+      <input id="newT" placeholder="Kotta technician peru">
+      <button class="btn bb" id="addTBtn" style="width:auto;padding:10px 14px">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="ov" id="editMod">
+  <div class="modal">
+    <button class="mclose" id="clEdit">&#10005;</button>
+    <div class="mtitle">Edit Complaint</div>
+    <input type="hidden" id="eID">
+    <div class="fg">
+      <div><label>Peru</label><input id="eN"></div>
+      <div><label>Mobile</label><input id="eM" type="tel" maxlength="10"></div>
+      <div><label>Village</label><input id="eV"></div>
+      <div><label>VC Number</label><input id="eC"></div>
+      <div><label>Technician</label><select id="eT"></select></div>
+      <div><label>Status</label><select id="eS"><option>OPEN</option><option>PENDING</option><option>COMPLETE</option></select></div>
+      <div class="full"><label>Samasya</label><textarea id="eP"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn bp" id="saveE" style="flex:2">Save</button>
+      <button class="btn bgy" id="canE" style="flex:1">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="ov" id="confMod">
+  <div class="cbox">
+    <h3>Delete Cheyalaa?</h3>
+    <p>Ee complaint permanent ga talagistaaru.</p>
+    <div class="cbtns">
+      <button class="btn br" id="confY">Avunu</button>
+      <button class="btn bgy" id="confN">Vaddu</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+var APIN='1234';
+var fbCfg={apiKey:"AIzaSyDJ83sgOZbJCEDYhGCpvlCNdh2-TWAyq-4",authDomain:"surya-dth-crm.firebaseapp.com",projectId:"surya-dth-crm",storageBucket:"surya-dth-crm.appspot.com",messagingSenderId:"688209536096",appId:"1:688209536096:web:ceae6f3bf439fe67f5cf05"};
+
+var db=null,leads=[],techs=[],curS='OPEN',curT='ALL',delID=null,curRole=null,curUser=null,selRole='admin';
+var unsL=null,unsT=null;
+
+function initFB(){
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(fbCfg);
+    db=firebase.firestore();
+    document.getElementById('sdot').style.background='#22c55e';
+  }catch(e){
+    document.getElementById('sdot').style.background='#ef4444';
+  }
+}
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2800);
+}
+
+function fmtDate(iso){
+  if(!iso) return '';
+  var d=new Date(iso);
+  var mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  var h=d.getHours(),mi=('0'+d.getMinutes()).slice(-2),ap=h>=12?'PM':'AM';
+  h=h%12||12;
+  return d.getDate()+' '+mn+' '+d.getFullYear()+' '+h+':'+mi+' '+ap;
+}
+
+function timeAgo(iso){
+  if(!iso) return '';
+  var diff=Math.floor((Date.now()-new Date(iso).getTime())/60000);
+  if(diff<1) return 'Ippude vacchindi';
+  if(diff<60) return diff+' min back';
+  var h=Math.floor(diff/60),m=diff%60;
+  if(h<24) return h+'hr'+(m?' '+m+'min':'')+' back';
+  var dys=Math.floor(h/24),rh=h%24;
+  return dys+'day'+(rh?' '+rh+'hr':'')+' back';
+}
+
+function isRepeat(lead){
+  if(!lead.createdAt) return false;
+  var d=new Date(lead.createdAt).getTime();
+  return leads.some(function(o){
+    if(o.id===lead.id||!o.createdAt) return false;
+    var diff=Math.abs(d-new Date(o.createdAt).getTime())/86400000;
+    return diff<=30&&((o.mobile&&lead.mobile&&o.mobile===lead.mobile)||(o.vc&&lead.vc&&o.vc===lead.vc));
+  });
+}
+
+function popTechSels(){
+  ['fT','eT'].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var v=el.value;
+    el.innerHTML=techs.map(function(t){return '<option>'+t+'</option>';}).join('');
+    if(v)el.value=v;
+  });
+  var row=document.getElementById('tfRow');
+  if(!row)return;
+  row.innerHTML='';
+  function mk(lbl,tv){
+    var b=document.createElement('button');
+    b.className='btn bgy';b.textContent=lbl;
+    b.style.cssText='font-size:12px;padding:8px 11px';
+    b.addEventListener('click',function(){curT=tv;render();});
+    row.appendChild(b);
+  }
+  mk('Andaru','ALL');
+  techs.forEach(function(t){mk(t,t);});
+}
+
+function popTechLogin(){
+  var s=document.getElementById('tSEL');
+  s.innerHTML=techs.map(function(t){return '<option>'+t+'</option>';}).join('');
+}
+
+// Role select
+document.getElementById('rA').addEventListener('click',function(){
+  selRole='admin';
+  document.getElementById('rA').classList.add('active');
+  document.getElementById('rT').classList.remove('active');
+  document.getElementById('aPW').style.display='block';
+  document.getElementById('tNW').style.display='none';
+  document.getElementById('lerr').textContent='';
+});
+document.getElementById('rT').addEventListener('click',function(){
+  selRole='tech';
+  document.getElementById('rT').classList.add('active');
+  document.getElementById('rA').classList.remove('active');
+  document.getElementById('tNW').style.display='block';
+  document.getElementById('aPW').style.display='none';
+  document.getElementById('lerr').textContent='';
+});
+
+document.getElementById('loginBtn').addEventListener('click',function(){
+  var err=document.getElementById('lerr');
+  err.textContent='';
+  if(selRole==='admin'){
+    if(document.getElementById('aPIN').value!==APIN){err.textContent='Wrong password!';return;}
+    curRole='admin';curUser='Admin';
+  }else{
+    curRole='tech';curUser=document.getElementById('tSEL').value||techs[0]||'Tech';
+  }
+  document.getElementById('LS').style.display='none';
+  document.getElementById('APP').style.display='block';
+  document.getElementById('rlbl').textContent=curRole==='admin'?'Admin':curUser;
+  document.getElementById('rlbl').className='rbadge '+(curRole==='admin'?'radm':'rtch');
+  document.getElementById('adminSec').style.display=curRole==='admin'?'block':'none';
+  startSync();
+  toast('Welcome '+curUser+'!');
+});
+
+document.getElementById('logoutBtn').addEventListener('click',function(){
+  if(unsL){unsL();unsL=null;}
+  if(unsT){unsT();unsT=null;}
+  curRole=null;curUser=null;leads=[];techs=[];
+  document.getElementById('APP').style.display='none';
+  document.getElementById('LS').style.display='flex';
+  document.getElementById('aPIN').value='';
+  document.getElementById('list').innerHTML='';
+});
+
+function startSync(){
+  if(!db)return;
+  unsT=db.collection('technicians').doc('list').onSnapshot(function(s){
+    if(s.exists&&s.data().names) techs=s.data().names;
+    else techs=['Mahesh','Ramanji','Viswanath'];
+    popTechSels();popTechLogin();
+  },function(){techs=['Mahesh','Ramanji','Viswanath'];popTechSels();});
+
+  unsL=db.collection('complaints').orderBy('createdAt','desc').onSnapshot(function(s){
+    leads=[];
+    s.forEach(function(d){leads.push(Object.assign({id:d.id},d.data()));});
+    render();
+  },function(e){toast('Load error: '+e.message);});
+}
+
+// Tech modal
+document.getElementById('opTech').addEventListener('click',function(){renderTechUI();document.getElementById('techMod').classList.add('show');});
+document.getElementById('clTech').addEventListener('click',function(){document.getElementById('techMod').classList.remove('show');});
+document.getElementById('addTBtn').addEventListener('click',function(){
+  var v=document.getElementById('newT').value.trim();
+  if(!v){toast('Peru enter cheyandi');return;}
+  if(techs.indexOf(v)!==-1){toast('Already undi');return;}
+  techs.push(v);
+  if(db) db.collection('technicians').doc('list').set({names:techs});
+  document.getElementById('newT').value='';
+  renderTechUI();
+  toast(v+' added!');
+});
+
+function renderTechUI(){
+  var ul=document.getElementById('techUI');
+  ul.innerHTML='<div class="tlist">'+techs.map(function(t,i){
+    return '<div class="titem"><span>'+t+'</span><button class="btn br dtb" data-i="'+i+'" style="padding:5px 11px;font-size:12px">Delete</button></div>';
+  }).join('')+'</div>';
+  ul.querySelectorAll('.dtb').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=parseInt(b.getAttribute('data-i'));
+      var nm=techs[i];
+      techs.splice(i,1);
+      if(db) db.collection('technicians').doc('list').set({names:techs});
+      renderTechUI();popTechSels();
+      toast(nm+' removed!');
+    });
+  });
+}
+
+// Add complaint
+// Quick form — problem buttons
+document.getElementById('probBtns').addEventListener('click',function(e){
+  var btn=e.target.closest('.prob-btn');
+  if(!btn)return;
+  var already=btn.classList.contains('selected');
+  document.querySelectorAll('.prob-btn').forEach(function(b){b.classList.remove('selected');});
+  if(!already){btn.classList.add('selected');document.getElementById('fP').value=btn.getAttribute('data-p');}
+  else{document.getElementById('fP').value='';}
+});
+
+// Status buttons
+var curFormS='OPEN';
+document.querySelectorAll('.stat-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    curFormS=btn.getAttribute('data-s');
+    document.getElementById('fS').value=curFormS;
+    document.querySelectorAll('.stat-btn').forEach(function(b){b.style.borderColor='var(--border)';b.style.background='transparent';b.style.color='var(--mut)';});
+    var clr=curFormS==='OPEN'?'var(--red)':curFormS==='PENDING'?'var(--yel)':'var(--grn)';
+    var bg=curFormS==='OPEN'?'rgba(239,68,68,0.2)':curFormS==='PENDING'?'rgba(245,158,11,0.2)':'rgba(34,197,94,0.2)';
+    btn.style.borderColor=clr;btn.style.background=bg;btn.style.color=clr;
+  });
+});
+
+// Clean mobile
+function cleanMobile(el){
+  var raw=el.value.replace(/\D/g,'');
+  if(raw.startsWith('91')&&raw.length===12) raw=raw.slice(2);
+  if(raw.startsWith('0')&&raw.length===11) raw=raw.slice(1);
+  if(raw.length>10) raw=raw.slice(0,10);
+  el.value=raw;
+  autoFillCustomer(raw);
+}
+
+// Auto fill from mobile
+function autoFillCustomer(mob){
+  if(mob.length!==10)return;
+  var found=leads.find(function(x){return x.mobile===mob;});
+  var msg=document.getElementById('autoFillMsg');
+  if(found){
+    document.getElementById('fN').value=found.name||'';
+    document.getElementById('fV').value=found.village||'';
+    document.getElementById('fC').value=found.vc||'';
+    if(found.tech) document.getElementById('fT').value=found.tech;
+    msg.style.display='block';
+    setTimeout(function(){msg.style.display='none';},3000);
+  }else{msg.style.display='none';}
+}
+
+// Update bulk count
+function updateBulkCount(){
+  var n=leads.filter(function(x){return x.status==='OPEN'||x.status==='PENDING';}).length;
+  var el=document.getElementById('bulkCount');
+  if(el) el.textContent=n+' complaints';
+}
+
+// Bulk WhatsApp Group Share
+document.getElementById('bulkWaBtn').addEventListener('click',function(){
+  var openLeads=leads.filter(function(x){return x.status==='OPEN'||x.status==='PENDING';});
+  if(!openLeads.length){toast('OPEN/PENDING complaints levu!');return;}
+  var pageUrl='https://tvsubbareddy888-blip.github.io/surya-dth-leads';
+  var msg='\uD83D\uDEF0\uFE0F *SURYA DTH CRM - Complaints List*\n';
+  msg+='\uD83D\uDCC5 '+new Date().toLocaleDateString('te-IN')+' | Total: '+openLeads.length+' complaints\n';
+  msg+='\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n';
+  openLeads.forEach(function(x,i){
+    var sc=x.status==='OPEN'?'\uD83D\uDD34':'\uD83D\DFE1';
+    msg+=sc+' *'+(i+1)+'. '+(x.name||'?')+'*\n';
+    msg+='\uD83D\uDCF1 '+(x.mobile||'-');
+    if(x.village) msg+=' | \uD83C\uDFD8\uFE0F '+x.village;
+    if(x.vc) msg+=' | \uD83D\uDCFA '+x.vc;
+    msg+='\n';
+    if(x.tech) msg+='\uD83D\uDC77 Tech: '+x.tech+'\n';
+    if(x.problem) msg+='\uD83D\uDD27 '+x.problem+'\n';
+    msg+='\u2705 Complete: '+pageUrl+'?complete='+x.id+'\n\n';
+  });
+  msg+='\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n_Surya DTH CRM_';
+  var waUrl='https://wa.me/?text='+encodeURIComponent(msg);
+  window.open(waUrl,'_blank');
+  toast('WhatsApp lo group select cheyandi!');
+});
+
+// ?complete=ID handler
+function checkCompleteParam(){
+  var params=new URLSearchParams(window.location.search);
+  var cid=params.get('complete');
+  if(!cid)return;
+  showCompleteScreen(cid);
+}
+
+function showCompleteScreen(cid){
+  var ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:16px;';
+  ov.innerHTML='<div style="text-align:center;max-width:340px;width:100%">'
+    +'<div style="font-size:60px;margin-bottom:12px">&#128225;</div>'
+    +'<div style="font-size:20px;font-weight:700;color:var(--accent);margin-bottom:6px">SURYA DTH CRM</div>'
+    +'<div style="font-size:14px;color:var(--mut);margin-bottom:24px">Technician Complaint Update</div>'
+    +'<div id="csInfo" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:20px;text-align:left;">'
+    +'<div style="color:var(--mut);font-size:13px">Loading...</div>'
+    +'</div>'
+    +'<button id="csBtnYes" class="btn bg" style="width:100%;padding:14px;font-size:16px;margin-bottom:10px">&#9989; Complete ga Mark cheyyi</button>'
+    +'<button id="csBtnNo" class="btn bgy" style="width:100%;padding:12px;font-size:14px">&#10060; Cancel</button>'
+    +'</div>';
+  document.body.appendChild(ov);
+  function loadInfo(){
+    if(!db){setTimeout(loadInfo,1000);return;}
+    db.collection('complaints').doc(cid).get().then(function(doc){
+      var info=document.getElementById('csInfo');
+      if(!info)return;
+      if(doc.exists){
+        var d=doc.data();
+        info.innerHTML='<div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px">'+(d.name||'?')+'</div>'
+          +'<div style="font-size:13px;color:var(--mut);margin-bottom:4px">&#128222; '+(d.mobile||'-')+'</div>'
+          +(d.village?'<div style="font-size:13px;color:var(--mut);margin-bottom:4px">&#127968; '+(d.village)+'</div>':'')
+          +(d.vc?'<div style="font-size:13px;color:var(--mut);margin-bottom:4px">&#128250; '+(d.vc)+'</div>':'')
+          +(d.problem?'<div style="font-size:13px;color:#cbd5e1;margin:8px 0;padding:8px;background:#0d1526;border-radius:7px;border-left:3px solid var(--accent)">'+d.problem+'</div>':'')
+          +'<div style="font-size:12px;color:'+(d.status==='COMPLETE'?'var(--grn)':d.status==='PENDING'?'var(--yel)':'var(--red)')+';font-weight:700;margin-top:6px">Status: '+(d.status||'OPEN')+'</div>';
+        if(d.status==='COMPLETE'){
+          var yb=document.getElementById('csBtnYes');
+          if(yb){yb.disabled=true;yb.style.opacity='0.5';yb.textContent='Already Complete ga undi';}
+        }
+      }else{
+        info.innerHTML='<div style="color:var(--red)">Complaint kanapadaladu.</div>';
+        var yb=document.getElementById('csBtnYes');if(yb){yb.disabled=true;yb.style.opacity='0.5';}
+      }
+    }).catch(function(){
+      var info=document.getElementById('csInfo');
+      if(info) info.innerHTML='<div style="color:var(--red)">Load error. Internet check cheyandi.</div>';
+    });
+  }
+  loadInfo();
+  document.getElementById('csBtnYes').addEventListener('click',function(){
+    if(!db){toast('Firebase connected ledu');return;}
+    var btn=document.getElementById('csBtnYes');
+    btn.textContent='Updating...';btn.disabled=true;
+    db.collection('complaints').doc(cid).update({status:'COMPLETE'}).then(function(){
+      var info=document.getElementById('csInfo');
+      if(info) info.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:50px;margin-bottom:12px">&#9989;</div><div style="font-size:18px;font-weight:700;color:var(--grn);margin-bottom:8px">Successfully Complete!</div></div>';
+      if(btn) btn.style.display='none';
+      var nb=document.getElementById('csBtnNo');if(nb)nb.textContent='Close';
+    }).catch(function(e){
+      if(btn){btn.textContent='Complete ga Mark cheyyi';btn.disabled=false;}
+      alert('Error: '+e.message);
+    });
+  });
+  document.getElementById('csBtnNo').addEventListener('click',function(){
+    if(ov.parentNode) document.body.removeChild(ov);
+    window.history.replaceState({},'',window.location.pathname);
+  });
+}
+
+document.getElementById('addBtn').addEventListener('click',function(){
+  var m=document.getElementById('fM').value.trim();
+  if(!m){toast('Mobile number kavali!');return;}
+  if(!db){toast('Firebase not connected');return;}
+  db.collection('complaints').add({
+    name:document.getElementById('fN').value.trim(),
+    mobile:m,
+    village:document.getElementById('fV').value.trim(),
+    vc:document.getElementById('fC').value.trim(),
+    tech:document.getElementById('fT').value,
+    status:document.getElementById('fS').value||'OPEN',
+    problem:document.getElementById('fP').value.trim(),
+    addedBy:curUser,
+    createdAt:new Date().toISOString()
+  }).then(function(){
+    toast('Complaint added!');
+    ['fN','fM','fV','fC','fP'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('fS').value='OPEN';curFormS='OPEN';
+    document.querySelectorAll('.prob-btn').forEach(function(b){b.classList.remove('selected');});
+    document.querySelectorAll('.stat-btn').forEach(function(b){b.style.borderColor='var(--border)';b.style.background='transparent';b.style.color='var(--mut)';});
+    var ob=document.querySelector('.stat-btn[data-s="OPEN"]');
+    if(ob){ob.style.borderColor='var(--red)';ob.style.background='rgba(239,68,68,0.2)';ob.style.color='var(--red)';}
+  }).catch(function(e){toast('Error: '+e.message);});
+});
+
+// Filters
+document.getElementById('fsA').addEventListener('click',function(){curS='ALL';render();});
+document.getElementById('fsO').addEventListener('click',function(){curS='OPEN';render();});
+document.getElementById('fsP').addEventListener('click',function(){curS='PENDING';render();});
+document.getElementById('fsC').addEventListener('click',function(){curS='COMPLETE';render();});
+document.getElementById('srch').addEventListener('input',render);
+
+// Edit modal
+document.getElementById('clEdit').addEventListener('click',function(){document.getElementById('editMod').classList.remove('show');});
+document.getElementById('canE').addEventListener('click',function(){document.getElementById('editMod').classList.remove('show');});
+document.getElementById('saveE').addEventListener('click',function(){
+  var id=document.getElementById('eID').value;
+  if(!db||!id)return;
+  db.collection('complaints').doc(id).update({
+    name:document.getElementById('eN').value.trim(),
+    mobile:document.getElementById('eM').value.trim(),
+    village:document.getElementById('eV').value.trim(),
+    vc:document.getElementById('eC').value.trim(),
+    tech:document.getElementById('eT').value,
+    status:document.getElementById('eS').value,
+    problem:document.getElementById('eP').value.trim()
+  }).then(function(){toast('Saved!');document.getElementById('editMod').classList.remove('show');})
+  .catch(function(e){toast('Error: '+e.message);});
+});
+
+// Delete
+document.getElementById('confN').addEventListener('click',function(){document.getElementById('confMod').classList.remove('show');delID=null;});
+document.getElementById('confY').addEventListener('click',function(){
+  if(!delID||!db)return;
+  db.collection('complaints').doc(delID).delete().then(function(){
+    toast('Deleted!');document.getElementById('confMod').classList.remove('show');delID=null;
+  }).catch(function(e){toast('Error: '+e.message);});
+});
+
+// Export
+function dlFile(content,name,type){
+  var blob=new Blob([content],{type:type});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+}
+function todayStr(){return new Date().toISOString().split('T')[0];}
+
+document.getElementById('csvBtn').addEventListener('click',function(){
+  var h='"Name","Mobile","Village","VC","Tech","Status","Problem","Date","AddedBy"';
+  var rows=[h].concat(leads.map(function(x){
+    return [x.name,x.mobile,x.village,x.vc,x.tech,x.status,x.problem,fmtDate(x.createdAt),x.addedBy||''].map(function(c){return '"'+((c||'')+'').replace(/"/g,'""')+'"';}).join(',');
+  }));
+  dlFile('\uFEFF'+rows.join('\n'),'SuryaDTH_'+todayStr()+'.csv','text/csv;charset=utf-8');
+  toast('CSV downloading!');
+});
+
+document.getElementById('xlBtn').addEventListener('click',function(){
+  var h='"Name","Mobile","Village","VC","Tech","Status","Problem","Date"';
+  var rows=[h].concat(leads.map(function(x){
+    return [x.name,x.mobile,x.village,x.vc,x.tech,x.status,x.problem,fmtDate(x.createdAt)].map(function(c){return '"'+((c||'')+'').replace(/"/g,'""')+'"';}).join(',');
+  }));
+  dlFile('\uFEFF'+rows.join('\n'),'SuryaDTH_'+todayStr()+'.csv','text/csv;charset=utf-8');
+  toast('Excel CSV downloading! Files > Downloads lo chudandi');
+});
+
+document.getElementById('prBtn').addEventListener('click',function(){
+  var w=window.open('','_blank');
+  var rows=leads.map(function(x){return '<tr><td>'+(x.name||'')+'</td><td>'+(x.mobile||'')+'</td><td>'+(x.village||'')+'</td><td>'+(x.vc||'')+'</td><td>'+(x.tech||'')+'</td><td>'+(x.status||'')+'</td><td>'+(x.problem||'')+'</td><td>'+fmtDate(x.createdAt)+'</td></tr>';}).join('');
+  w.document.write('<html><head><title>Surya DTH</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:5px 7px}th{background:#1e40af;color:#fff}tr:nth-child(even){background:#f1f5f9}</style></head><body><h2>Surya DTH CRM Report</h2><p>'+todayStr()+'</p><table><thead><tr><th>Name</th><th>Mobile</th><th>Village</th><th>VC</th><th>Tech</th><th>Status</th><th>Problem</th><th>Date</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>');
+  w.document.close();w.print();
+});
+
+// Render
+function render(){
+  var q=(document.getElementById('srch').value||'').toLowerCase();
+  var fl=leads.filter(function(x){
+    return (curS==='ALL'||x.status===curS)
+      &&((x.name||'').toLowerCase().indexOf(q)!==-1||(x.mobile||'').toLowerCase().indexOf(q)!==-1
+        ||(x.village||'').toLowerCase().indexOf(q)!==-1||(x.vc||'').toLowerCase().indexOf(q)!==-1);
+  });
+  var o=0,p=0,c=0;
+  fl.forEach(function(x){if(x.status==='OPEN')o++;else if(x.status==='PENDING')p++;else if(x.status==='COMPLETE')c++;});
+  document.getElementById('cO').textContent=o;
+  document.getElementById('cP').textContent=p;
+  document.getElementById('cC').textContent=c;
+  updateBulkCount();
+
+  if(!fl.length){
+    document.getElementById('list').innerHTML='<div class="empty"><div style="font-size:36px">&#128237;</div><div>No complaints found</div></div>';
+    return;
+  }
+
+  var isAdm=curRole==='admin';
+  var html='';
+  fl.forEach(function(x){
+    var rep=isRepeat(x);
+    var sc=x.status==='OPEN'?'sOP':x.status==='PENDING'?'sPE':'sCO';
+    html+='<div class="card'+(rep?' rc':'')+'\" style="margin-top:12px">';
+    if(rep) html+='<div class="rbg">REPEAT COMPLAINT</div>';
+    html+='<div class="ln">'+(x.name||'?')+'</div>';
+    html+='<div class="sb '+sc+'">'+(x.status||'OPEN')+'</div>';
+    if(x.addedBy) html+='<div style="font-size:11px;color:var(--mut);margin-bottom:4px">Added by: '+x.addedBy+'</div>';
+    html+='<div class="li">';
+    html+='<span>&#128222; <b>'+(x.mobile||'-')+'</b></span>';
+    html+='<span>&#127968; <b>'+(x.village||'-')+'</b></span>';
+    html+='<span>&#128250; <b>'+(x.vc||'-')+'</b></span>';
+    html+='<span>&#128296; <b>'+(x.tech||'-')+'</b></span>';
+    html+='</div>';
+    html+='<div class="lp">'+( x.problem||'No problem noted')+'</div>';
+    html+='<div class="ld">'+fmtDate(x.createdAt)+'</div>';
+    html+='<div class="la">'+timeAgo(x.createdAt)+'</div>';
+    html+='<div class="row">';
+    html+='<button class="btn bg" data-a="co" data-id="'+x.id+'">&#9989; Complete</button>';
+    html+='<button class="btn bo" data-a="pe" data-id="'+x.id+'">&#9203; Pending</button>';
+    html+='<button class="btn br" data-a="op" data-id="'+x.id+'">&#128308; Open</button>';
+    html+='</div><div class="row" style="margin-top:6px">';
+    html+='<button class="btn bb" data-a="ca" data-mob="'+(x.mobile||'')+'" style="flex:2">&#128222; Call</button>';
+    html+='<button class="btn bpu" data-a="ed" data-id="'+x.id+'" style="flex:1">&#9999; Edit</button>';
+    if(isAdm) html+='<button class="btn br" data-a="dl" data-id="'+x.id+'" style="flex:1">&#128465; Delete</button>';
+    html+='</div></div>';
+  });
+
+  var listEl=document.getElementById('list');
+  listEl.innerHTML=html;
+  listEl.querySelectorAll('[data-a]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var a=btn.getAttribute('data-a');
+      var id=btn.getAttribute('data-id')||'';
+      var mob=btn.getAttribute('data-mob')||'';
+      var nm=btn.getAttribute('data-nm')||'';
+      if(a==='co'||a==='pe'||a==='op'){
+        var st=a==='co'?'COMPLETE':a==='pe'?'PENDING':'OPEN';
+        if(db) db.collection('complaints').doc(id).update({status:st}).then(function(){toast('Status: '+st);});
+      }else if(a==='ed'){
+        var ld=leads.find(function(x){return x.id===id;});
+        if(ld){
+          document.getElementById('eID').value=ld.id;
+          document.getElementById('eN').value=ld.name||'';
+          document.getElementById('eM').value=ld.mobile||'';
+          document.getElementById('eV').value=ld.village||'';
+          document.getElementById('eC').value=ld.vc||'';
+          document.getElementById('eP').value=ld.problem||'';
+          popTechSels();
+          document.getElementById('eT').value=ld.tech||techs[0]||'';
+          document.getElementById('eS').value=ld.status||'OPEN';
+          document.getElementById('editMod').classList.add('show');
+        }
+      }else if(a==='dl'){
+        if(curRole!=='admin'){toast('Permission ledu');return;}
+        delID=id;document.getElementById('confMod').classList.add('show');
+      }else if(a==='ca'){
+        if(mob){var ac=document.createElement('a');ac.href='tel:+91'+mob;document.body.appendChild(ac);ac.click();document.body.removeChild(ac);}
+      }else if(a==='wa'){
+        if(mob){var aw=document.createElement('a');aw.href='https://wa.me/91'+mob+'?text=Namaskaram+'+encodeURIComponent(nm)+',+Surya+DTH+nunchi+matladutunnamu.';aw.target='_blank';document.body.appendChild(aw);aw.click();document.body.removeChild(aw);}
+      }else if(a==='sm'){
+        if(mob){var as=document.createElement('a');as.href='sms:+91'+mob+'?body=Namaskaram,+Surya+DTH+nunchi+matladutunnamu.';document.body.appendChild(as);as.click();document.body.removeChild(as);}
+      }
+    });
+  });
+}
+
+// Init
+initFB();
+checkCompleteParam();
+if(db){
+  db.collection('technicians').doc('list').get().then(function(s){
+    if(s.exists&&s.data().names) techs=s.data().names;
+    else techs=['Mahesh','Ramanji','Viswanath'];
+    popTechLogin();
+  }).catch(function(){techs=['Mahesh','Ramanji','Viswanath'];popTechLogin();});
+}else{
+  techs=['Mahesh','Ramanji','Viswanath'];popTechLogin();
+}
+</script>
+</body>
+</html>
